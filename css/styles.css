@@ -229,31 +229,17 @@ main { padding-top: var(--header-total); }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 
-.card { text-align: center; }
-.card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--light);
-  margin-bottom: 16px;
-}
+/* ---------- Product cards (branches, home services, team) ---------- */
+
 /* Crop a card image nearer its top instead of the centre (e.g. to keep a sign in view) */
-.card img.img-focus-upper,
 .product-card img.img-focus-upper { object-position: 50% 30%; }
-.card h2 { margin-bottom: 4px; }
-.card p { margin: 0; }
 
-/* Team portraits are taller */
-.card--person img { aspect-ratio: 3 / 4; }
-.card--person .role {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0;
+/* Team cards: full-length figures on transparent backgrounds.
+   Show the whole figure (no crop) on white so dark clothing stays visible. */
+.team-grid .product-card img {
+  object-fit: contain;
+  background: var(--white);
 }
-
-/* ---------- Product cards (branches catalogue) ---------- */
 
 .product-card {
   display: flex;
@@ -297,14 +283,6 @@ main { padding-top: var(--header-total); }
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
-}
-
-.team-banner {
-  width: 100%;
-  max-height: 520px;
-  object-fit: cover;
-  margin-bottom: 32px;
-  background: var(--light);
 }
 
 /* ---------- Buttons ---------- */
