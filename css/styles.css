@@ -17,7 +17,9 @@
   --font-heading: "Oswald", "Arial Narrow", sans-serif;
   --font-body: "Open Sans", Arial, sans-serif;
 
-  --header-h: 72px;
+  --header-h: 96px;                          /* logo + nav row */
+  --header-top: 10px;                        /* strip above the logo row */
+  --header-total: calc(var(--header-h) + var(--header-top));
   --max-w: 1120px;
 }
 
@@ -36,7 +38,14 @@ body {
   background: var(--white);
 }
 
-img { max-width: 100%; display: block; }
+img {
+  max-width: 100%;
+  display: block;
+  /* Discourage saving images (right-click is blocked in main.js) */
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;   /* iOS long-press "Save Image" menu */
+  user-select: none;
+}
 
 a { color: inherit; }
 
@@ -90,7 +99,8 @@ p { margin: 0 0 12px; }
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  height: var(--header-h);
+  height: var(--header-total);
+  padding-top: var(--header-top);           /* 10px strip in the header colour */
   background: var(--white);
   border-bottom: 1px solid var(--rule);
   transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -112,13 +122,8 @@ p { margin: 0 0 12px; }
   text-decoration: none;
   color: var(--ink);
 }
-.brand img { height: 48px; width: auto; }
-.brand span {
-  font-family: var(--font-heading);
-  font-size: 1.65rem;                 /* 20pt */
-  line-height: 1.2;
-  text-transform: uppercase;
-}
+/* Wordmark logo (2000x480, with empty space around the lettering) */
+.brand img { height: 80px; width: auto; }
 
 .nav ul {
   display: flex;
@@ -173,7 +178,7 @@ p { margin: 0 0 12px; }
 .site-header--overlay:not(.is-scrolled) .nav a,
 .site-header--overlay:not(.is-scrolled) .nav-toggle { color: var(--white); }
 
-main { padding-top: var(--header-h); }
+main { padding-top: var(--header-total); }
 .page-home main { padding-top: 0; }
 
 /* ---------- Hero (home) ---------- */
@@ -184,9 +189,9 @@ main { padding-top: var(--header-h); }
   align-items: center;
   justify-content: center;
   min-height: 460px;
-  padding: calc(var(--header-h) + 56px) 24px 56px;
+  padding: calc(var(--header-total) + 56px) 24px 56px;
   background: var(--overlay) center / cover no-repeat;
-  background-image: url("../assets/images/hero.jpg");
+  background-image: url("../assets/images/hero.webp");
   color: var(--white);
   text-align: center;
 }
@@ -248,9 +253,51 @@ main { padding-top: var(--header-h); }
   margin: 0;
 }
 
-/* Branch catalogue */
-.card--product img { aspect-ratio: 1 / 1; object-fit: contain; background: var(--white); }
-.card--product p { font-size: 0.95rem; font-weight: 600; }
+/* ---------- Product cards (branches catalogue) ---------- */
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 3px solid var(--orange);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.product-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+.product-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #000;               /* product images all have black backgrounds */
+}
+.product-card__body {
+  flex: 1;
+  padding: 18px 20px 22px;
+  border-top: 4px solid var(--orange);
+  text-align: center;
+}
+.product-card__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--orange-dark);
+}
+.product-card__title {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.product-card__text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 
 .team-banner {
   width: 100%;
@@ -276,12 +323,16 @@ main { padding-top: var(--header-h); }
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
+/* Hover: black with white text, and the button grows 2px on every side.
+   The 2px is a solid black shadow, so nothing around the button moves. */
 .btn:hover,
 .btn:focus-visible {
-  background: var(--orange-dark);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  background: #000;
+  color: var(--white);
+  box-shadow: 0 0 0 2px #000;
+  outline: none;
 }
 
 .cta { text-align: center; }
@@ -289,6 +340,64 @@ main { padding-top: var(--header-h); }
 
 .text-link { color: inherit; text-decoration: underline; }
 .text-link:hover { color: var(--orange); }
+
+/* ---------- Enquiry form (contact page) ---------- */
+
+.enquiry-form {
+  margin-top: 32px;
+  padding: 32px;
+  border: 3px solid var(--orange);
+  border-radius: 6px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+.form-field { margin-bottom: 20px; }
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.form-field label span,
+.form-note span { color: var(--orange-dark); }
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--white);
+}
+.form-field textarea { resize: vertical; min-height: 140px; }
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(245, 131, 44, 0.25);
+}
+.form-note {
+  margin: -4px 0 16px;
+  font-size: 0.85rem;
+}
+.enquiry-form .btn { border: 0; cursor: pointer; }
+.form-status {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.form-status:empty { display: none; }
+
+@media (max-width: 760px) {
+  .enquiry-form { padding: 20px; }
+  .form-row { grid-template-columns: 1fr; }
+}
 
 /* ---------- Footer ---------- */
 
@@ -329,15 +438,14 @@ main { padding-top: var(--header-h); }
 }
 
 @media (max-width: 760px) {
-  :root { --header-h: 64px; }
+  :root { --header-h: 76px; }
   .header-inner { padding: 0 16px; }
-  .brand img { height: 40px; }
-  .brand span { font-size: 1.3rem; }
+  .brand img { height: 64px; }
 
   .nav-toggle { display: block; }
   .nav {
     position: absolute;
-    top: var(--header-h);
+    top: var(--header-total);
     left: 0;
     right: 0;
     display: none;
@@ -357,5 +465,5 @@ main { padding-top: var(--header-h); }
 
 @media (max-width: 480px) {
   .grid--3, .grid--4 { grid-template-columns: 1fr; }
-  .brand span { display: none; }
+  .brand img { height: 54px; }   /* keeps logo + menu button within a 320px screen */
 }
