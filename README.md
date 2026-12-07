@@ -50,7 +50,8 @@ All images are WebP and live in `assets/images/`. Right-click and dragging are d
 - **Logo:** `PFU Logo.webp` (header on every page).
 - **Home hero:** `hero-cover.webp` (2400×1000, cropped from the centre to fit each screen).
 - **Service photos:** `installation`, `manufacturing`, `repairs`, `commercial` and `industrial` (`.webp`), shown in product-card style on the home page.
-- **Still needed:** a square favicon and team photos.
+- **Team photos:** one per person (e.g. `emmanuel.webp`), full-length figures shown uncropped on white.
+- **Still needed:** a square favicon (browser tab icon).
   [`assets/images/IMAGES.md`](assets/images/IMAGES.md) lists their filenames and where they came
   from on the old site. If possible, get the original photos from the client, because the Google
   Sites copies are compressed.
