@@ -1,2 +1,55 @@
 # PowerflowUmbilo
+
 Website for a franchise company that fits, repairs and manufactures exhaust systems and branches.
+
+Powerflow Umbilo is based at 107 Umbilo Road, Congela, Durban. This site replaces their previous
+[Google Sites page](https://sites.google.com/powerflowumbilo.com/home) and keeps its design and content.
+
+## Pages
+
+| Page | File | Content |
+| --- | --- | --- |
+| Home | `index.html` | Hero, mission statement, services (installation, manufacturing, repairs, commercial, industrial), calls to action |
+| Team | `team.html` | Team photo, managers, fitters and welders |
+| Branches | `branches.html` | Catalogue of 62 exhaust branches plus tailpipes |
+| Contact Us | `contact.html` | Email and WhatsApp details |
+
+## Project structure
+
+```
+├── index.html, team.html, branches.html, contact.html
+├── css/styles.css      # all styling; theme colours and fonts are variables at the top
+├── js/main.js          # header colour change on scroll, mobile menu
+└── assets/images/      # photos (see IMAGES.md)
+```
+
+There is no build step and there are no dependencies. The pages are plain HTML, CSS and JavaScript.
+
+## Design
+
+The design matches the Google Sites "Impression" theme that the old site used:
+
+- **Fonts:** Oswald (uppercase headings) and Open Sans (body), loaded from Google Fonts
+- **Colours:** orange accent `#F5832C`, text `#1F1F1F` / `#212121`, white background
+- **Home hero:** photo behind a 50% dark overlay, with an orange bar above the title
+- **Header:** transparent over the home hero, white once you scroll; on other pages it is always white
+- **Responsive:** columns stack on tablets and phones; phones get a menu button
+
+## Running locally
+
+Open `index.html` in a browser, or serve the folder with a local server
+(for example the VS Code **Live Server** extension).
+
+## Images
+
+The pages expect their images in `assets/images/`. **These have not been added yet.**
+[`assets/images/IMAGES.md`](assets/images/IMAGES.md) lists every filename the pages use, with the
+source image on the old site. The source links may expire. If possible, get the original photos
+from the client, because the Google Sites copies are compressed.
+
+## Content notes for the client
+
+- The old home page's "Email us" button linked to `enquires@` (missing "i"). This site uses
+  `enquiries@powerflowumbilo.com` everywhere.
+- Branch names were copied exactly. Please check these spellings:
+  "PEUGOT" (Peugeot), "KADET" (Kadett), "GOLF 1 18V" (1.8?).
