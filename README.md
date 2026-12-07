@@ -31,8 +31,8 @@ The design matches the Google Sites "Impression" theme that the old site used:
 
 - **Fonts:** Oswald (uppercase headings) and Open Sans (body), loaded from Google Fonts
 - **Colours:** orange accent `#F5832C`, text `#1F1F1F` / `#212121`, white background
-- **Home hero:** photo behind a 50% dark overlay, with an orange bar above the title
-- **Header:** transparent over the home hero, white once you scroll; on other pages it is always white
+- **Home hero:** photo behind a 50% dark overlay, with the title centred on it
+- **Header:** dark grey (`#2B2B2B`) with white menu links; on the home page it is transparent over the hero until you scroll
 - **Responsive:** columns stack on tablets and phones; phones get a menu button
 
 ## Running locally
@@ -48,7 +48,9 @@ All images are WebP and live in `assets/images/`. Right-click and dragging are d
   has a card on `branches.html` with the code as its heading, an orange eyebrow line and a
   description to fill in. Add a new product by copying a card and changing the code and image.
 - **Logo:** `PFU Logo.webp` (header on every page).
-- **Still needed:** a square favicon, the home hero, service photos and team photos.
+- **Home hero:** `hero-cover.webp` (2400×1000, cropped from the centre to fit each screen).
+- **Service photos:** `installation`, `manufacturing`, `repairs`, `commercial` and `industrial` (`.webp`), shown in product-card style on the home page.
+- **Still needed:** a square favicon and team photos.
   [`assets/images/IMAGES.md`](assets/images/IMAGES.md) lists their filenames and where they came
   from on the old site. If possible, get the original photos from the client, because the Google
   Sites copies are compressed.
