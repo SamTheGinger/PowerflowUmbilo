@@ -11,7 +11,10 @@
   --text: #212121;         /* body copy */
   --overlay: #212121;      /* hero image overlay */
   --light: #f7f7f7;        /* image placeholder / subtle backgrounds */
-  --rule: #cccccc;         /* header bottom border */
+  --rule: #cccccc;         /* light dividers */
+  --header-bg: #2b2b2b;    /* dark grey header */
+  --header-text: #ffffff;  /* nav links, menu button */
+  --header-rule: #444444;  /* header bottom border */
   --white: #ffffff;
 
   --font-heading: "Oswald", "Arial Narrow", sans-serif;
@@ -101,8 +104,8 @@ p { margin: 0 0 12px; }
   z-index: 50;
   height: var(--header-total);
   padding-top: var(--header-top);           /* 10px strip in the header colour */
-  background: var(--white);
-  border-bottom: 1px solid var(--rule);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-rule);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -120,7 +123,7 @@ p { margin: 0 0 12px; }
   align-items: center;
   gap: 14px;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--header-text);
 }
 /* Wordmark logo (2000x480, with empty space around the lettering) */
 .brand img { height: 80px; width: auto; }
@@ -138,11 +141,13 @@ p { margin: 0 0 12px; }
   font-size: 1rem;                    /* 12pt */
   text-decoration: none;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--header-text);
   border-bottom: 3px solid transparent;
-  transition: opacity 0.2s ease;
+  transition: transform 0.2s ease;
 }
-.nav a:hover { opacity: 0.7; }
+/* Hover: the word grows. transform doesn't take up space, so the other links don't move. */
+.nav a:hover,
+.nav a:focus-visible { transform: scale(1.15); }
 .nav a[aria-current="page"] { border-bottom-color: var(--orange); }
 
 .nav-toggle {
@@ -153,7 +158,7 @@ p { margin: 0 0 12px; }
   border: 0;
   background: none;
   cursor: pointer;
-  color: var(--ink);
+  color: var(--header-text);
 }
 .nav-toggle span,
 .nav-toggle span::before,
@@ -169,14 +174,11 @@ p { margin: 0 0 12px; }
 .nav-toggle span::before { top: -7px; }
 .nav-toggle span::after  { top: 7px; }
 
-/* Transparent header over the home hero; becomes solid on scroll (main.js). */
+/* Transparent header over the home hero; becomes dark grey on scroll (main.js). */
 .site-header--overlay:not(.is-scrolled) {
   background: transparent;
   border-bottom-color: transparent;
 }
-.site-header--overlay:not(.is-scrolled) .brand,
-.site-header--overlay:not(.is-scrolled) .nav a,
-.site-header--overlay:not(.is-scrolled) .nav-toggle { color: var(--white); }
 
 main { padding-top: var(--header-total); }
 .page-home main { padding-top: 0; }
@@ -189,9 +191,11 @@ main { padding-top: var(--header-total); }
   align-items: center;
   justify-content: center;
   min-height: 460px;
-  padding: calc(var(--header-total) + 56px) 24px 56px;
+  /* Equal top and bottom padding centres the title in the whole image (which runs
+     behind the transparent header) while keeping it clear of the header. */
+  padding: calc(var(--header-total) + 16px) 24px;
   background: var(--overlay) center / cover no-repeat;
-  background-image: url("../assets/images/hero.webp");
+  background-image: url("../assets/images/hero-cover.webp");
   color: var(--white);
   text-align: center;
 }
@@ -209,13 +213,6 @@ main { padding-top: var(--header-total); }
   line-height: 1.2;
   margin: 0;
 }
-.hero h1::before {                     /* signature orange bar above the title */
-  content: "";
-  display: block;
-  width: 120px;
-  margin: 0 auto 20px;
-  border-bottom: 12px solid var(--orange);
-}
 
 /* ---------- Sections ---------- */
 
@@ -232,28 +229,17 @@ main { padding-top: var(--header-total); }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 
-.card { text-align: center; }
-.card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--light);
-  margin-bottom: 16px;
-}
-.card h2 { margin-bottom: 4px; }
-.card p { margin: 0; }
+/* ---------- Product cards (branches, home services, team) ---------- */
 
-/* Team portraits are taller */
-.card--person img { aspect-ratio: 3 / 4; }
-.card--person .role {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0;
-}
+/* Crop a card image nearer its top instead of the centre (e.g. to keep a sign in view) */
+.product-card img.img-focus-upper { object-position: 50% 30%; }
 
-/* ---------- Product cards (branches catalogue) ---------- */
+/* Team cards: full-length figures on transparent backgrounds.
+   Show the whole figure (no crop) on white so dark clothing stays visible. */
+.team-grid .product-card img {
+  object-fit: contain;
+  background: var(--white);
+}
 
 .product-card {
   display: flex;
@@ -297,14 +283,6 @@ main { padding-top: var(--header-total); }
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
-}
-
-.team-banner {
-  width: 100%;
-  max-height: 520px;
-  object-fit: cover;
-  margin-bottom: 32px;
-  background: var(--light);
 }
 
 /* ---------- Buttons ---------- */
@@ -449,12 +427,11 @@ main { padding-top: var(--header-total); }
     left: 0;
     right: 0;
     display: none;
-    background: var(--white);
-    border-bottom: 1px solid var(--rule);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-rule);
   }
   .nav.is-open { display: block; }
   .nav ul { flex-direction: column; gap: 0; padding: 8px 16px 16px; }
-  .site-header--overlay .nav a { color: var(--ink) !important; }
 
   .page-title { font-size: 2.4rem; }
   h2, .heading { font-size: 1.9rem; }
