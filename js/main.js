@@ -29,4 +29,34 @@
   document.addEventListener("dragstart", (e) => {
     if (isImage(e.target)) e.preventDefault();
   });
+
+  // Enquiry form (contact page): open the visitor's email app with the enquiry filled in.
+  // Forms without data-mailto (e.g. pointed at a form service) submit normally.
+  const form = document.querySelector(".enquiry-form[data-mailto]");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const value = (name) => form.elements[name].value.trim();
+      const subject = `Website enquiry from ${value("name")}` + (value("product") ? ` (${value("product")})` : "");
+      const body = [
+        `Name: ${value("name")}`,
+        `Email: ${value("email")}`,
+        `Phone: ${value("phone") || "-"}`,
+        `Vehicle / product code: ${value("product") || "-"}`,
+        "",
+        value("message"),
+      ].join("\n");
+
+      window.location.href =
+        `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const status = form.querySelector(".form-status");
+      if (status) {
+        status.textContent =
+          `Your email app should open with your enquiry ready to send. If it doesn't, email us at ${form.dataset.mailto}.`;
+      }
+    });
+  }
 })();

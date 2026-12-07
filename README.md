@@ -47,7 +47,8 @@ All images are WebP and live in `assets/images/`. Right-click and dragging are d
 - **Product images** (`DB*.webp`) are named by product code and have black backgrounds. Each one
   has a card on `branches.html` with the code as its heading, an orange eyebrow line and a
   description to fill in. Add a new product by copying a card and changing the code and image.
-- **Still needed:** the logo, home hero, service photos and team photos.
+- **Logo:** `PFU Logo.webp` (header on every page).
+- **Still needed:** a square favicon, the home hero, service photos and team photos.
   [`assets/images/IMAGES.md`](assets/images/IMAGES.md) lists their filenames and where they came
   from on the old site. If possible, get the original photos from the client, because the Google
   Sites copies are compressed.
