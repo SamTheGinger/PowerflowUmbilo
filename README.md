@@ -11,7 +11,7 @@ Powerflow Umbilo is based at 107 Umbilo Road, Congela, Durban. This site replace
 | --- | --- | --- |
 | Home | `index.html` | Hero, mission statement, services (installation, manufacturing, repairs, commercial, industrial), calls to action |
 | Team | `team.html` | Team photo, managers, fitters and welders |
-| Branches | `branches.html` | Catalogue of 62 exhaust branches plus tailpipes |
+| Branches | `branches.html` | Product cards for 61 exhaust branches, in alphabetical order of product code |
 | Contact Us | `contact.html` | Email and WhatsApp details |
 
 ## Project structure
@@ -19,8 +19,8 @@ Powerflow Umbilo is based at 107 Umbilo Road, Congela, Durban. This site replace
 ```
 ├── index.html, team.html, branches.html, contact.html
 ├── css/styles.css      # all styling; theme colours and fonts are variables at the top
-├── js/main.js          # header colour change on scroll, mobile menu
-└── assets/images/      # photos (see IMAGES.md)
+├── js/main.js          # header colour change on scroll, mobile menu, image right-click block
+└── assets/images/      # WebP images (see IMAGES.md)
 ```
 
 There is no build step and there are no dependencies. The pages are plain HTML, CSS and JavaScript.
@@ -42,14 +42,19 @@ Open `index.html` in a browser, or serve the folder with a local server
 
 ## Images
 
-The pages expect their images in `assets/images/`. **These have not been added yet.**
-[`assets/images/IMAGES.md`](assets/images/IMAGES.md) lists every filename the pages use, with the
-source image on the old site. The source links may expire. If possible, get the original photos
-from the client, because the Google Sites copies are compressed.
+All images are WebP and live in `assets/images/`. Right-click and dragging are disabled on images.
+
+- **Product images** (`DB*.webp`) are named by product code and have black backgrounds. Each one
+  has a card on `branches.html` with the code as its heading, an orange eyebrow line and a
+  description to fill in. Add a new product by copying a card and changing the code and image.
+- **Still needed:** the logo, home hero, service photos and team photos.
+  [`assets/images/IMAGES.md`](assets/images/IMAGES.md) lists their filenames and where they came
+  from on the old site. If possible, get the original photos from the client, because the Google
+  Sites copies are compressed.
 
 ## Content notes for the client
 
 - The old home page's "Email us" button linked to `enquires@` (missing "i"). This site uses
-  `enquiries@powerflowumbilo.com` everywhere.
-- Branch names were copied exactly. Please check these spellings:
-  "PEUGOT" (Peugeot), "KADET" (Kadett), "GOLF 1 18V" (1.8?).
+  `enquiries@powerflowumbilo.co.za` everywhere.
+- Each product card needs its eyebrow and description filled in (for example the vehicle make
+  and the models it fits).

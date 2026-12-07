@@ -36,7 +36,14 @@ body {
   background: var(--white);
 }
 
-img { max-width: 100%; display: block; }
+img {
+  max-width: 100%;
+  display: block;
+  /* Discourage saving images (right-click is blocked in main.js) */
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;   /* iOS long-press "Save Image" menu */
+  user-select: none;
+}
 
 a { color: inherit; }
 
@@ -186,7 +193,7 @@ main { padding-top: var(--header-h); }
   min-height: 460px;
   padding: calc(var(--header-h) + 56px) 24px 56px;
   background: var(--overlay) center / cover no-repeat;
-  background-image: url("../assets/images/hero.jpg");
+  background-image: url("../assets/images/hero.webp");
   color: var(--white);
   text-align: center;
 }
@@ -248,9 +255,51 @@ main { padding-top: var(--header-h); }
   margin: 0;
 }
 
-/* Branch catalogue */
-.card--product img { aspect-ratio: 1 / 1; object-fit: contain; background: var(--white); }
-.card--product p { font-size: 0.95rem; font-weight: 600; }
+/* ---------- Product cards (branches catalogue) ---------- */
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid #e4e4e4;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.product-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+.product-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #000;               /* product images all have black backgrounds */
+}
+.product-card__body {
+  flex: 1;
+  padding: 18px 20px 22px;
+  border-top: 4px solid var(--orange);
+  text-align: center;
+}
+.product-card__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--orange-dark);
+}
+.product-card__title {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.product-card__text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 
 .team-banner {
   width: 100%;
